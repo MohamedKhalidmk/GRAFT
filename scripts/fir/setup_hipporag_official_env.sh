@@ -15,7 +15,7 @@ SRC="$REPO/$ENV/src/HippoRAG"
 if [ ! -d "$SRC/.git" ]; then mkdir -p "$(dirname "$SRC")"; git clone -q https://github.com/OSU-NLP-Group/HippoRAG.git "$SRC"; fi
 git -C "$SRC" checkout -q d5c8329
 grep -v -E "^\s*(#|$)|^torch" "$SRC/requirements.txt" > "$REPO/$ENV/requirements.notorch.txt"
-"$ENV/bin/pip" install -q -r "$REPO/$ENV/requirements.notorch.txt" accelerate
+"$ENV/bin/pip" install -q -r "$REPO/$ENV/requirements.notorch.txt" accelerate "huggingface-hub>=0.23.2,<1.0" "datasets>=2.20,<4"  # NV-Embed-v2's model code imports datasets
 "$ENV/bin/pip" install -q --no-deps -e "$SRC"
 "$ENV/bin/python" -c 'import hipporag, os; print("hipporag (official)", os.path.realpath(hipporag.__path__[0]))'
 "$ENV/bin/python" -c 'import torch, transformers, openai, igraph, pyarrow; print("torch", torch.__version__, "| transformers", transformers.__version__, "| openai", openai.__version__)'
