@@ -67,7 +67,8 @@ from baselines.common.protocol import Gateway, Question, Task, run_agent
 AGENT_NAME = "Structure_rag_hippo_rag_v2"  # selects the benchmark's rag_agent prompts
 BENCH_DIR = Path(__file__).resolve().parent.parent / "memoryagentbench"
 NV_EMBED = "nvidia/NV-Embed-v2"
-GATEWAY_EMBEDDING_CLASS = {"bundled": "OpenAI_Compatible_EmbeddingModel", "upstream": "OpenAIEmbeddingModel"}
+GATEWAY_EMBEDDING_CLASS = {"bundled": "OpenAI_Compatible_EmbeddingModel", "upstream": "OpenAIEmbeddingModel",
+                           "official": "OpenAIEmbeddingModel"}
 
 
 def load_benchmark_templates() -> types.ModuleType:
@@ -97,7 +98,9 @@ def import_hipporag(source: str, embedding: str):
 
     origin = os.path.realpath(hipporag.__path__[0])
     expected = os.path.realpath(BENCH_DIR / "methods" / "hipporag")
-    if (origin == expected) != (source == "bundled"):
+    if source == "official" and "hipporag-official" not in origin:
+        raise RuntimeError(f"source='official' but `hipporag` resolves to {origin}")
+    if source != "official" and (origin == expected) != (source == "bundled"):
         raise RuntimeError(f"source={source!r} but `hipporag` resolves to {origin}")
     if embedding == "gateway":
         import hipporag.embedding_model as embedding_models
@@ -142,9 +145,20 @@ class HippoRAGAgent:
                   "llm_base_url": gateway.openai_base_url,
                   "embedding_model_name": NV_EMBED if embedding == "nv-embed-v2" else config["embedding_model"],
                   "embedding_base_url": gateway.openai_base_url}
+        # test 12: each repeat's own seed (VLLM_SEED, 20261119+k). HippoRAG's response cache keys on the seed, so
+        # without it repeats 1 and 2 would replay repeat 0's cached answers from the shared index.
+        self.seed = int(os.environ["VLLM_SEED"]) if os.environ.get("VLLM_SEED") else None
         if self.source == "bundled":
             kwargs |= {"llm_api_key": "sk-gateway", "embedding_api_key": "sk-gateway"}
-        self.rag = hipporag.HippoRAG(**kwargs)
+        if self.source == "official":  # the OSU-NLP-Group/HippoRAG clone (2.0.0a5): settings go in its BaseConfig
+            from hipporag.utils.config_utils import BaseConfig
+            gc = BaseConfig(save_dir=kwargs.pop("save_dir"), llm_name=kwargs.pop("llm_model_name"),
+                            llm_base_url=kwargs.pop("llm_base_url"), embedding_model_name=kwargs.pop("embedding_model_name"),
+                            embedding_base_url=kwargs.pop("embedding_base_url"), seed=self.seed if self.seed is not None else 0,
+                            openie_max_workers=int(config.get("openie_max_workers", 8)))
+            self.rag = hipporag.HippoRAG(global_config=gc)
+        else:
+            self.rag = hipporag.HippoRAG(**kwargs)
         self.fallback = False
         graph_search = self.rag.graph_search_with_fact_entities
 
@@ -209,7 +223,7 @@ class HippoRAGAgent:
             # HippoRAG's response cache keys on messages, model, seed and temperature, not on the
             # length limit, so in a shared index one limit's answers would be served to another.
             # The seed is part of the key and the gateway drops it, so it separates the limits.
-            params["seed"] = self.answer_cap
+            params["seed"] = self.answer_cap if self.seed is None else self.seed
         try:
             qa_results = self.rag.rag_qa(solutions)
         finally:

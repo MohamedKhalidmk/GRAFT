@@ -24,7 +24,7 @@ PORT=${VLLM_PORT:-$(python3 -c "import socket; s = socket.socket(); s.bind(('127
   export HF_HUB_OFFLINE=1 VLLM_CACHE_ROOT="$C/vllm" TRITON_CACHE_DIR="$C/triton" TORCHINDUCTOR_CACHE_DIR="$C/inductor" \
          XDG_CACHE_HOME="$C" HUMMING_CACHE_DIR="$C/humming" HUMMING_TMP_DIR="$C/humming-tmp" FLASHINFER_WORKSPACE_BASE="$C"
   exec "$FLO/envs/flotilla/bin/vllm" serve "$MODEL" --served-model-name qwen --port $PORT --seed ${VLLM_SEED:-20261119} \
-       --max-model-len 65536 --gpu-memory-utilization 0.85 --max-num-seqs 64 --reasoning-parser qwen3
+       --max-model-len 65536 --gpu-memory-utilization ${VLLM_GPU_UTIL:-0.85} --max-num-seqs 64 --reasoning-parser qwen3
 ) > "vllm-$SLURM_JOB_ID.log" 2>&1 &
 VLLM=$!
 trap 'kill $VLLM 2>/dev/null || true' EXIT

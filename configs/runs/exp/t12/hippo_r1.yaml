@@ -1,0 +1,20 @@
+# FREE (GRAFT test 12, user 2026-11-27): official HippoRAG 2 (OSU-NLP-Group/HippoRAG d5c8329) on FactConsolidation MH 262k,
+# MemoryAgentBench's HippoRAG setup (512-token chunks in its memorize template, retrieve 10, QA reads its top 5,
+# rag_agent prompt, substring exact match), Qwen for OpenIE, fact filter and answer, NV-Embed-v2 in-process (its default).
+# Repeat 1: vLLM seed 20261119+1 (VLLM_SEED); repeat 0 builds the shared index, repeats 1 and 2 load it.
+run_name: t12_hippo_r1
+method: hipporag_official
+method_config:
+  cap_answer: true
+  hipporag_embedding: nv-embed-v2
+  openie_max_workers: 32
+  shared_index: results/checkpoints/shared_graphs/t12_hipporag_official_qwen_nv
+data:
+  length: 262k
+  splits: [mh]
+llm:
+  model: qwen
+  mode: local
+  answer_max_tokens: 4096
+embedding_model: BAAI/bge-small-en-v1.5
+repeats: 1

@@ -1,54 +1,55 @@
-# Test 12 · HippoRAG 2 (official code) against G52 on FactConsolidation (plan, nothing submitted)
+# Test 12 · HippoRAG 2 (official code), G52 and BM25 on FactConsolidation
 
-Asked 2026-11-27 (user): a fair comparison of the official HippoRAG 2 against G52, our strongest arm, under test 10's
-conditions. No API calls. Waits for the user's yes before any job is submitted.
+Asked 2026-11-27 (user), approved the same day: a fair comparison of the official HippoRAG 2 against G52, with BM25 as a
+third system, under MemoryAgentBench's FactConsolidation setup, all on Qwen, no API calls, mean of 3. Target: results
+within 2 hours.
 
-## Code
+## Systems
 
-- HippoRAG: github.com/OSU-NLP-Group/HippoRAG, cloned 2026-11-27 at commit d5c8329 (package version 2.0.0a5, MIT).
-  Run through GRAFT's existing wrapper (baselines/hipporag/agent.py) with a new source "official" pointing at that
-  checkout; the 13 Nov run used the benchmark's bundled copy (2.0.0a3 era).
-- G52: test 10's configs (configs/runs/exp/passages/g52_r{0,1,2}.yaml), unchanged.
+| System | Code | Memory built from | Embedder | Configs |
+|---|---|---|---|---|
+| HippoRAG 2 | OSU-NLP-Group/HippoRAG at d5c8329 (2.0.0a5, MIT), cloned 2026-11-27, through GRAFT's wrapper (baselines/hipporag/agent.py, source "official") | OpenIE by Qwen over the benchmark's chunks | NV-Embed-v2 (its default, CC BY-NC 4.0, in-process on the job's GPU) | configs/runs/exp/t12/hippo_r{0,1,2}.yaml |
+| G52 | GRAFT, test 10's G52 settings | GRAFT's writer with Qwen over the same chunks (graph rebuilt for this test; test 10 used a Haiku-built graph) | bge-small-en-v1.5 (its GNN was trained on bge-small vectors, so it cannot switch without retraining) | configs/runs/exp/t12/g52q_r{0,1,2}.yaml |
+| BM25 | the benchmark's BM25 path (baselines/bm25/agent.py, LangChain BM25Retriever) | the same chunks | none | configs/runs/exp/t12/bm25_r{0,1,2}.yaml |
 
-## Fixed for both
+## MemoryAgentBench's FactConsolidation setup and where it is matched
 
-FactConsolidation MH 262k, the same 100 questions; Qwen3.8-27B W4A16 on our vLLM (thinking off, temperature 0) for
-every LLM call; bge-small-en-v1.5 embeddings on the job's GPU; answer cap 4,096 tokens; vLLM seed 20261119+k per repeat
-(VLLM_SEED), 3 repeats; all jobs of the batch on one cluster and one GPU type, submitted together; graded by test 10's
-scorer (substring exact match, MemoryAgentBench's metric), with a known-right and known-wrong check before grading.
-
-## Changes from the HippoRAG repo defaults (and why)
-
-| Setting | Repo default | Here | Why |
+| Setting | MemoryAgentBench | Test 12 | Matched |
 |---|---|---|---|
-| LLM (OpenIE, fact filter, answer) | gpt-4o-mini | Qwen3.8-27B W4A16 on our vLLM, through GRAFT's gateway (thinking off, temperature 0) | user: no API calls, same model as G52 |
-| Embedding model | nvidia/NV-Embed-v2 (7B) | BAAI/bge-small-en-v1.5, served by the gateway | the local embedder G52 uses |
-| Answer length | max_new_tokens 2048 | answer call capped at 4,096; NER (2,048) and triples (4,096) unchanged | the standard Qwen cap |
-| Passages given to the answer | qa_top_k 5 | 10 | MemoryAgentBench's HippoRAG setting (retrieve_num 10), as in the 13 Nov run |
-| Chunking | none (caller passes documents) | the benchmark's 512-token chunks in its memorize template (537 chunks) | the same chunks G52's graph was built from |
-| Question prompt | the bare question | the benchmark's rag_agent query; retrieval uses the question part only | the benchmark's protocol, as on 13 Nov |
-| LLM response cache | keyed on messages and seed | seed set to 20261119+k per repeat | otherwise repeats 2 and 3 replay repeat 1's cached answers |
-| OpenIE workers | 8 | 32 | speed only; greedy decoding, so answers do not change |
-| No phrases found in the graph | AssertionError stops the run | that question falls back to HippoRAG's own dense passage retrieval, counted | the wrapper's existing guard |
+| Data | FactConsolidation MH 262k, 100 questions | same | yes |
+| Chunks | 512 tokens (paper, Appendix F.3); the released data config says 4096 | 512 tokens in the benchmark's memorize template, the same 537 chunks for all three | yes (paper setting; GRAFT has always used it) |
+| Retrieved passages | BM25 10; HippoRAG retrieves 10 and its QA reads the top 5 (qa_top_k default) | the same | yes |
+| G52's retrieval | not in the benchmark | fact lines up to 4,096 tokens (G52's design) | n/a |
+| Prompts | rag_agent system and query templates; HippoRAG's own QA prompt | the same (G52 and BM25 through eval.benchmark.get_template; HippoRAG's rag_qa unchanged) | yes |
+| Scoring | substring exact match | the same scorer for all three | yes |
+| Answer model | GPT-4o-mini | Qwen3.8-27B W4A16 on our vLLM | no (user: no API calls) |
+| Extraction model | GPT-4o-mini (HippoRAG OpenIE) | Qwen for HippoRAG's OpenIE and for GRAFT's writer | no (same reason); now the same model for both |
+| HippoRAG embedder | NV-Embed-v2 | NV-Embed-v2 | yes |
+| G52 embedder | n/a | bge-small (GNN trained on it) | n/a |
+| Answer length | generation_max_length 10 for BM25; HippoRAG uncapped (2,048) | 4,096 for every answer call | no (user: 4,096 is the standard Qwen cap) |
+| Temperature | 0.7 in the agent configs; HippoRAG's internal calls 0 | 0 everywhere (the gateway is greedy, as in every GRAFT Qwen run) | no; repeats differ only by vLLM batching and seed |
+| OpenIE JSON | GPT-4o-mini with response_format json | Qwen with HippoRAG's prompts; the local gateway does not force JSON | partly |
+| HippoRAG LLM cache | keyed on messages and seed | seed 20261119+k per repeat (VLLM_SEED), so repeats are not served from repeat 0's cache | n/a |
+| OpenIE workers | 8 | 32 (speed only; greedy) | n/a |
+| No phrases found in the graph | AssertionError stops the run | that question falls back to HippoRAG's dense passage retrieval and is counted | n/a |
 
-One asymmetry stays and is the user's call: G52 reads the Haiku-built graph from 13 Nov (test 10), while HippoRAG's
-OpenIE runs on Qwen. Option: also build GRAFT's FactConsolidation graph with Qwen and run G52 on it (one more build job,
-about 1 to 2 slice GPU-hours).
+## Jobs (one cluster's full set; full H100s; vLLM at 0.70 of GPU memory in every job so NV-Embed-v2 fits)
 
-## Jobs and GPU-hours (per cluster copy; copies on Nibi, Fir and Trillium, the first to start wins)
-
-From the 13 Nov index: 1,109 LLM calls, 2.24M input and 0.71M output tokens for 537 chunks; test 10's G52 repeats took
-42 to 45 minutes each on a 3g.40gb slice.
-
-| Job | Count | Slice GPU-hours | On a full H100 (Trillium) |
+| Job | Waits for | Time limit | Expected |
 |---|---|---|---|
-| HippoRAG index (OpenIE, embeddings, graph) plus a 10-question check | 1 | about 1.25 | about 0.6 |
-| HippoRAG answers, repeats 0 to 2 (after the index) | 3 | about 0.75 each | about 0.4 each |
-| G52, repeats 0 to 2 | 3 | about 0.75 each | about 0.4 each |
-| Total | 7 | about 6 (up to 8 with slack) | about 3 |
+| HippoRAG r0: index (OpenIE, NV-Embed-v2, graph), then the 100 answers | nothing | 4 h | about 1 to 1.5 h |
+| G52 r0: Qwen graph build, then the 100 answers | nothing | 6 h | about 2.5 to 3 h (the writer handles chunks one at a time: 1,066 calls; Haiku took 87 min) |
+| BM25 r0, r1, r2 | nothing | 1:30 each | about 0.5 h each |
+| HippoRAG r1, r2 | HippoRAG r0 | 2 h | about 0.5 h each |
+| G52 r1, r2 | G52 r0 | 2 h | about 0.5 h each |
 
-Before submitting (free, about 1 hour of my work): build the HippoRAG env from the clone on each cluster, add the
-"official" source and the per-repeat seed to the wrapper, a fake-answer CPU smoke on 10 questions.
+9 GPU jobs, about 7 to 9 H100 GPU-hours. CPU, beside them: a BM25 fake-answer check of retrieval and the scorer (Fir
+CPU 6732612). Submitted on Trillium, Nibi and Fir at once (scripts/t12_submit.sh); the first cluster to start any job
+keeps the whole set and the other copies are cancelled.
 
-Time to results once a copy starts: about 2 hours on slices (index 1.25 h, then the answers 0.75 h), about 1 hour on
-Trillium's H100s, plus the time the dependent answer jobs wait in the queue.
+## Time
+
+The G52 graph build is the critical path: about 2.5 to 3 hours after the job starts, then about 0.5 hour for repeats 1
+and 2, so results about 3 to 3.5 hours after the first job starts, plus queue time. The 2-hour target is not reachable
+with a Qwen-built G52 graph: GRAFT's writer is sequential by design (each chunk links against the graph so far), so it
+cannot be split across GPUs without changing the method. HippoRAG and BM25 should land in about 1.5 to 2 hours.

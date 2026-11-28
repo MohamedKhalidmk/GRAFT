@@ -1,0 +1,12 @@
+# FREE CPU check (test 12): BM25 retrieval with fake answers, to check gold in the 10 retrieved chunks and the scorer before the GPU runs.
+run_name: t12_fake_bm25
+method: bm25
+data:
+  length: 262k
+  splits: [mh]
+llm:
+  model: qwen
+  mode: fake
+  answer_max_tokens: 4096
+embedding_model: BAAI/bge-small-en-v1.5
+repeats: 1
