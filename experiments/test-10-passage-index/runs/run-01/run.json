@@ -37,5 +37,6 @@
  "where": "Nibi 3g.40gb slices, 1:30 limit, VLLM_SEED 20261119+k",
  "smoke": "Fir CPU 5357744 (fake answers, real retrieval: configs/runs/exp/passages/fake_*.yaml)",
  "results": "$HOME/scratch/sgar/results/runs/exp_passages_{g35,g49,g50,g51}_r*_2026112*_j* (Nibi)",
- "toy_check_G53": "Fir 5364165 (slice) ran; 5364164 and Nibi 28601752 cancelled; see toy_check_g53.md"
+ "toy_check_G53": "Fir 5364165 (slice) ran; 5364164 and Nibi 28601752 cancelled; see toy_check_g53.md",
+ "pulled": "2026-11-27: table.md and table.csv built on Nibi with make_table.py --prefix exp_passages; all arms ran on Nibi the night of 23 Nov (G35 and G52 within about 20 minutes of each other). G52 52.0 (spread 3), G35 49.7 (4), G49 44.7, G50 21.0, G51 15.3; G53 cancelled, so it has no row."
 }

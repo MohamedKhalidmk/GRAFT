@@ -1,0 +1,16 @@
+candidate,setup,arm,repeat,right,gold_in_context,tokens_mean,tokens_min,tokens_max,calls_per_q,asks_per_q,opened_tokens_per_q,cut_at_cap,run
+G35,S179,"guided facts, 50 lines",0,48,59,1192,1008,1650,2.01,,,20,exp_passages_g35_r0_20261123-014006_j28588394
+G35,S179,"guided facts, 50 lines",1,49,59,1190,1008,1656,2.01,,,20,exp_passages_g35_r1_20261123-014951_j28588395
+G35,S179,"guided facts, 50 lines",2,52,59,1189,1008,1648,2.02,,,20,exp_passages_g35_r2_20261123-015241_j28588397
+G52,S183,"guided facts to 4,096 tokens",0,51,62,4026,1364,7495,2.02,,,25,exp_passages_g52_r0_20261123-020143_j28605267
+G52,S183,"guided facts to 4,096 tokens",1,54,62,4026,1364,7495,2.01,,,29,exp_passages_g52_r1_20261123-020108_j28605269
+G52,S183,"guided facts to 4,096 tokens",2,51,62,4027,1364,7495,2.01,,,29,exp_passages_g52_r2_20261123-021021_j28605270
+G49,S180,the index: guided passages,0,45,61,4560,4450,4783,2.02,,,15,exp_passages_g49_r0_20261123-015241_j28588398
+G49,S180,the index: guided passages,1,45,62,4558,4450,4717,2.01,,,13,exp_passages_g49_r1_20261123-015241_j28588399
+G49,S180,the index: guided passages,2,44,63,4557,4450,4703,2.02,,,17,exp_passages_g49_r2_20261123-015241_j28588400
+G50,S181,HippoRAG 2-style passages,0,21,47,5573,4997,6016,1.0,,,58,exp_passages_g50_r0_20261123-014907_j28588401
+G50,S181,HippoRAG 2-style passages,1,20,47,5573,4997,6016,1.0,,,56,exp_passages_g50_r1_20261123-014951_j28588402
+G50,S181,HippoRAG 2-style passages,2,22,47,5573,4997,6016,1.0,,,55,exp_passages_g50_r2_20261123-015241_j28588403
+G51,S182,BM25 passages,0,15,35,4299,4270,4333,1.0,,,78,exp_passages_g51_r0_20261123-015705_j28588404
+G51,S182,BM25 passages,1,16,35,4299,4270,4333,1.0,,,77,exp_passages_g51_r1_20261123-015705_j28588405
+G51,S182,BM25 passages,2,15,35,4299,4270,4333,1.0,,,79,exp_passages_g51_r2_20261123-020108_j28588406
