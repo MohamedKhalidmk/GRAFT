@@ -21,6 +21,22 @@ if [[ -n "${SLURM_JOB_ID:-}" && -n "${SLURM_TMPDIR:-}" && "${GRAFT_LOCAL:-1}" ==
      --exclude=./results --exclude=./data --exclude=./.git . || [[ $? == 1 ]]) | tar xf - -C "$L"
   for d in results data envs; do [[ -e "$REPO/$d" ]] && ln -sfn "$REPO/$d" "$L/$d"; done
   tar xf "$SCRATCH_ROOT/venv.tar" -C "$L"
+  # Nodes without AVX-512 (Nibi's A100 nodes, AMD Rome): the packed venvs point at the x86-64-v4 python, which dies
+  # with "Illegal instruction" there (test 12, job 28913172). Point them at the python this node's modules load
+  # (x86-64-v3); the HippoRAG env is copied to local disk first so the shared copy is untouched.
+  if ! grep -qw avx512f /proc/cpuinfo; then
+    py=$(command -v python3.12); pyhome=$(dirname "$(dirname "$py")")
+    relink() { for f in "$1"/bin/python "$1"/bin/python3 "$1"/bin/python3.12; do [[ -e "$f" || -L "$f" ]] && ln -sfn "$py" "$f"; done
+      sed -i -e "s#^home = .*#home = $(dirname "$py")#" -e "s#^base-prefix = .*#base-prefix = $pyhome#" \
+             -e "s#^base-exec-prefix = .*#base-exec-prefix = $pyhome#" -e "s#^base-executable = .*#base-executable = $py#" "$1/pyvenv.cfg"; }
+    relink "$L/.venv"
+    rm "$L/envs"; mkdir -p "$L/envs"
+    for e in "$REPO"/envs/*; do
+      if [[ "$(basename "$e")" == hipporag-official ]]; then cp -a "$e" "$L/envs/" && relink "$L/envs/hipporag-official"
+      else ln -sfn "$e" "$L/envs/$(basename "$e")"; fi
+    done
+    echo "[local] no AVX-512 here: venvs relinked to $py"
+  fi
   export REPO="$L" PYTHONPATH="$L" GRAFT_CORE_PYTHON="$L/.venv/bin/python"
   # the gateway's local (vLLM/Qwen) backend needs openai, which the packed venv lacks (job 28252727 failed on it):
   # install it from the Alliance wheelhouse (offline) when missing
