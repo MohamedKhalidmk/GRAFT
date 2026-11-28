@@ -38,6 +38,7 @@ Rules (user, 2026-11-26):
 | 21 | Multi-graph: guided, mixed, layered and wrong-base arms, built on G52, against G52 and G35 | 2026-11-26 | waiting | MedMemoryBench approved and downloaded (NC-SA, research only; results kept out of the Flotilla model card); 100 questions from 10 patients selected; 59 jobs, about 58 to 72 slice GPU-hours | n/a | your yes on Hetionet (16.1 MB) and the job count; arms only if the row 47 rerun keeps G52 ahead | 48 |
 | 22 | Relation-name mismatches in LongMemEval misses | 2026-11-22 | not started | check written | n/a | run on idea 17's retrievals | 25 |
 | 39 | HippoRAG 2 (official code), G52 and BM25 on FactConsolidation under MemoryAgentBench's setup, all Qwen, no API (test 12) | 2026-11-27 | running | submitted on Trillium, Fir and Nibi (9 full-H100 jobs each, first to start wins); G52 on a Qwen-built graph, HippoRAG with NV-Embed-v2 | n/a | results about 3 to 3.5 hours after the first job starts | 54 |
+| 41 | Test 12 on Haiku: the same three systems with Claude Haiku 5.5 for everything | 2026-11-27 | running | estimate about $1.65 to $3.5 of the $18 stop; G52 on the 13 Nov Haiku graph | n/a | table with spend | 56 |
 | 23 | FactConsolidation retest of every GRAFT change, same day as G35 | 2026-11-22 | running | standing rule; test 10's G35 broke it (one day apart), rerun submitted | n/a | with every candidate | 14 |
 
 ## Flotilla
