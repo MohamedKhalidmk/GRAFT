@@ -60,7 +60,9 @@ def _env() -> dict:
 
 
 def start_gateway(cfg: dict, usage_log: Path, log) -> tuple[subprocess.Popen, str]:
-    port = _free_port()
+    # GATEWAY_PORT pins the port: official HippoRAG stamps its index with the gateway URL, so answering on an index
+    # built in an earlier job needs that job's port (test 12 Haiku r2 rerun, 2026-11-30).
+    port = int(os.environ.get("GATEWAY_PORT") or 0) or _free_port()
     cmd = [str(CORE_PYTHON), "-m", "baselines.claude_gateway.server", "--port", str(port),
            "--model", cfg["llm"]["model"], "--embedding-model", cfg["embedding_model"],
            "--usage-log", str(usage_log)]

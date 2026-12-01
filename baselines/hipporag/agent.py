@@ -226,6 +226,13 @@ class HippoRAGAgent:
             params["seed"] = self.answer_cap if self.seed is None else self.seed
         try:
             qa_results = self.rag.rag_qa(solutions)
+        except ValueError as exc:
+            # The model refused (empty reply). Official HippoRAG raises on that; we score it as an empty, wrong answer
+            # so one refusal does not stop the run (user 2026-11-30, test 12 Haiku r2).
+            if "did not contain non-empty text" not in str(exc):
+                raise
+            return "", {"n_retrieved": len(solutions[0].docs), "graph_fallback": self.fallback,
+                        "qa_response": "", "refusal": True}
         finally:
             params.update(default)
         return qa_results[0][0].answer, {"n_retrieved": len(solutions[0].docs), "graph_fallback": self.fallback,
