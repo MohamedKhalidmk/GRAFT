@@ -14,13 +14,13 @@ numbers, not recorded totals.
 | # | Idea | Change |
 |---|---|---|
 | 20 | Passage index on FactConsolidation (test 10) | the same-day rerun is now recorded as done (2026-11-27, Trillium): G35 51.7, G52 55.0, G52 at an 8,192 cap 57.3; G52 kept by the rule (STATUS 47). It used to read "not started" |
-| 41 | Test 12 on Haiku | running to **waiting**: G52 46.3 (spread 1), BM25 4.3 (spread 2), HippoRAG 2 8 and 11; its r2 scored 0 because Haiku refused all 100 answer calls (cause unknown); about $2.62 of the $18 stop. Next: your call on r2 |
+| 41 | Test 12 on Haiku | running to **answered**: G52 46.3 (spread 1), BM25 4.3 (spread 2), HippoRAG 2 9.5 over r0 and r1 (8, 11; spread 3); r2 left out because Haiku refused all 100 answer calls (your call, 2026-12-02); about $2.62 of the $18 stop |
 
 ## Report start: STATUS rows changed
 
 | Row | Item | State | Change |
 |---|---|---|---|
-| 56 | Test 12, Haiku version | waiting on me | r1 11 of 100 ($0.685); r2 crashed on a refusal; the r2 rerun (refusal scored as wrong, saved index reused) gave 0 of 100 because every answer call was refused; spend about $2.62 of $18. The row no longer calls the Qwen test 12 (row 54) "the main result": row 54 was dropped |
+| 56 | Test 12, Haiku version | done | reported over r0 and r1 (your call, 2026-12-02): HippoRAG 2 9.5 (spread 3), r2 left out. r1 11 of 100 ($0.685); r2 crashed on a refusal; the r2 rerun (refusal scored as wrong, saved index reused) gave 0 of 100 because every answer call was refused; spend about $2.62 of $18. The row no longer calls the Qwen test 12 (row 54) "the main result": row 54 was dropped |
 | 57 | GPU pause | waiting on me | records the exception you gave on 2026-11-30: the test 12 HippoRAG Haiku jobs ran on Nibi (28913637, 29160431, 29176485). Every other held job is still held |
 
 ## Report start: RL router start
@@ -54,7 +54,7 @@ guide" learned from T-REx relation names (PH intro, PH 9).
 | Test 08 (Qwen answers): guide vs mode C | 47.0 vs 39.3 (run-01); 48.3 vs 44.0 (run-02, 1,024 cap) | T08 |
 | Test 10 run-02 (Qwen, 4,096 cap, 3 repeats) | G52 56.7 (spread 4), G35 51.3, G53 47.7, G49 46.7, G50 24.0, G51 18.3 | STATUS 42 |
 | Test 10 run-03, same day (Qwen) | G52 55.0 (spread 2), G35 51.7 (1), G52 at an 8,192 cap 57.3 (1) | STATUS 47 |
-| Test 12, Haiku for every call, 3 repeats | G52 46.3 (spread 1), HippoRAG 2 8 and 11 (r2 all refused), BM25 4.3 (spread 2) | STATUS 56 |
+| Test 12, Haiku for every call, 3 repeats | G52 46.3 (spread 1), HippoRAG 2 9.5 over r0 and r1 (spread 3; r2 all refused, left out), BM25 4.3 (spread 2) | STATUS 56 |
 
 So with the same answering model (Haiku), G52 is about 37 points above the official HippoRAG 2 and 42 above BM25 on this
 benchmark (computed here from STATUS 56). The 56.7 is a Qwen-answer number and is not comparable with the Haiku row.
@@ -80,7 +80,7 @@ A single all-dates total is not recorded. GPU: about 350 H100-equivalent hours f
 clusters (compute). Colab and Modal: nothing spent.
 
 **Biggest blockers now.** The GPU pause (STATUS 57), set 2026-11-27 until Dr. Lu replies. It holds the writer v2
-decision, the LongMemEval relabel and RL. Your open calls: HippoRAG r2 (STATUS 56), the F30/F31 retrain (STATUS 51),
+decision, the LongMemEval relabel and RL. Your open calls: the F30/F31 retrain (STATUS 51),
 G52 at an 8,192 cap (STATUS 47), test 11 on Hetionet (STATUS 48), forced routes on 500 questions (STATUS 53), F36
 (STATUS 28).
 # Part B. GRAFT
@@ -335,7 +335,7 @@ HippoRAG 2 at a 2,048-token cap scored 14 (exp.md). One run of 100 questions is 
 - **Setup.** Official HippoRAG (OSU-NLP-Group/HippoRAG d5c8329, 2.0.0a5) against G52 on FC. MAB's FC setup was matched where possible: 512-token chunks, retrieve 10 with HippoRAG's QA reading its top 5, rag_agent prompts, substring exact match. Not matched: Qwen instead of GPT-4o-mini, 4,096 cap instead of 10 (BM25) or 2,048 (HippoRAG), temperature 0 instead of 0.7, OpenIE JSON not forced. G52's graph was to be rebuilt by Qwen's writer; HippoRAG on NV-Embed-v2 (15 GB per cluster, CC BY-NC 4.0); BM25 added. 9 full-H100 jobs per cluster, submitted on Trillium, Fir and Nibi (STATUS r54).
 - **What happened.** Started 2026-11-27 17:51 Mountain on Trillium. HippoRAG r0 failed after 6.5 min (NV-Embed-v2 imports `datasets`); fixed and resubmitted. The second try failed when vLLM's engine died on a GPU allocation next to NV-Embed-v2 at 0.70 memory. G52's Qwen build ran at about 1.7 chunks a minute (about 5 hours for the graph) and stopped at chunk 101 of 537. BM25 r2 had finished. All cancelled on your word ("we dont need qwen on this anymore") (STATUS r54). No Qwen result recorded.
 
-**Haiku version (STATUS r56): waiting on your call.**
+**Haiku version (STATUS r56): done.**
 
 - **Setup.** BM25, official HippoRAG 2 (NV-Embed-v2) and G52, with Haiku for every LLM call, 3 repeats, otherwise as the Qwen version. Budget: $20 of credit, hard stop $18. Estimate about $1.65, up to about $3.5. G52 reuses the 13 Nov Haiku graph (no build). Submitted on Nibi (its compute nodes reach the API; Trillium's do not). Not matched to the Qwen run: Claude's default sampling (no temperature sent) and the json_openie schema for HippoRAG's OpenIE (STATUS r56).
 - **Result** (STATUS r56):
@@ -343,14 +343,14 @@ HippoRAG 2 at a 2,048-token cap scored 14 (exp.md). One run of 100 questions is 
 | System | Per repeat | Mean | Spread | Tokens read / q | Gold in context | Cost |
 |---|---|---|---|---|---|---|
 | G52 (13 Nov Haiku graph) | 46 / 47 / 46 | **46.3** | 1 | 8,029 | 64 / 64 / 64 | $0.260 |
-| HippoRAG 2 (official) | r0 8, r1 11, r2 0 (all 100 refused) | 9.5 on r0 and r1 | not stated | 10,750 (r0), 10,748 (r1) | not logged | r0 $0.685, r1 $0.685, r2 index $0.56 + rerun $0.108 |
+| HippoRAG 2 (official) | r0 8, r1 11, r2 0 (all 100 refused, left out) | 9.5 on r0 and r1 | 3 | 10,750 (r0), 10,748 (r1) | not logged | r0 $0.685, r1 $0.685, r2 index $0.56 + rerun $0.108 |
 | BM25 | 3 / 5 / 5 | 4.3 | 2 | 9,441 | 32 / 32 / 32 | $0.294 |
 
 Drift check $0.02. None cut at the cap. Total spend about $2.62 of the $18 stop (STATUS r56).
 - **The r2 refusal.** r1 and r2 could not reuse r0's index (HippoRAG's OpenIE provenance includes the seed and the gateway port), so each built its own (about $0.69 and 25 min each). r2's index built ($0.56), then crashed on question 0: Haiku stopped with a refusal and HippoRAG raises on an empty reply. The rerun scored a refusal as an empty, wrong answer (Nibi 29176485, 10 min, $0.108) and got 0 of 100. Haiku refused all 100 answer calls (stop_reason refusal, 0 output tokens), while the 99 fact-filter calls answered normally. The refusal is repeatable (same request hash as the crash). r0 and r1 had no refusals. The r1 and r2 indexes look alike (537 passages, 18,329 vs 18,332 triples). Cause not known; the QA prompts are not logged (STATUS r56).
 - **Context from earlier runs.** In MAB's paper (Table 3, FC-MH, GPT-4o-mini), HippoRAG 2 gets 5 and BM25 gets 3 (exp.md). Test 01's bundled HippoRAG 2 scored 15 at 256 tokens (exp.md).
 - **Not comparable.** G52's 56.7 is test 10 run-02 with Qwen answers, not Haiku (STATUS r42 vs r56).
-- **Decision.** Waiting on your call: report HippoRAG on r0 and r1 with r2 marked all-refused, or run a free GPU job that dumps r2's answer prompts to find the cause (STATUS r56).
+- **Decision.** Reported over r0 and r1, with r2 left out as all-refused (your call, 2026-12-02; STATUS r56). The cause of the refusals was not investigated.
 
 ---
 
@@ -519,7 +519,7 @@ Not recorded: whether Part A step 3 of the writer fix design (split a failing ch
 - HippoRAG 2 (official, NV-Embed-v2): r0 8, r1 11; the r2 rerun scored 0 because Haiku refused all 100 answer calls (cause unknown, QA prompts not logged). Valid repeats mean 9.5. Gold in context not logged.
 - BM25: 3, 5, 5, mean 4.3, spread 2; gold in context 32 each repeat; 9,441 tokens; $0.294.
 - Spend about $2.62 of the $18 hard stop.
-- Open: you have not decided whether to report r0 and r1 only (r2 marked all-refused) or to run a free GPU job that dumps r2's prompts.
+- Reported over r0 and r1 (your call, 2026-12-02): HippoRAG 2 9.5, spread 3; r2 left out.
 - G52's 56.7 is test 10 run-02 with Qwen answers; it is not comparable to these Haiku numbers.
 
 #### 5.2 Test 10 on Qwen (STATUS r42, r47)
@@ -554,7 +554,7 @@ Not recorded: whether Part A step 3 of the writer fix design (split a failing ch
 | 47 | Same-day G35 vs G52 | done | your call on the 8,192 cap |
 | 48 | Test 11 multi-graph | waiting on me | your yes on Hetionet (16.1 MB) and the job count |
 | 55 | Submit each batch on all three clusters | running | report where each batch started |
-| 56 | Test 12 Haiku | waiting on me | your call on HippoRAG r2 |
+| 56 | Test 12 Haiku | done | none (reported over r0 and r1, 2026-12-02) |
 | 57 | GPU pause | waiting on me | release only on your word after Dr. Lu replies |
 | 43 / RL | RL router start (Flotilla, depends on GRAFT steps) | queued | steps 2 to 6; earliest RL start 2026-12-01 at the last check (2026-11-27 17:05). RL is not next: 4 steps remain |
 
@@ -1183,7 +1183,7 @@ Nothing on Flotilla is recorded between 2026-11-13 and 2026-11-18. 2026-11-13 wa
 Checked while writing this report. Fixed today (2026-12-02) and pushed with it:
 
 - IDEAS 20 said the same-day G35 vs G52 rerun had "not started"; STATUS 47 has it done on 2026-11-27. IDEAS 20 updated.
-- IDEAS 41 said test 12 on Haiku was "running"; it is waiting on your call on HippoRAG r2. Updated with the results.
+- IDEAS 41 said test 12 on Haiku was "running". It is now answered, with HippoRAG 2 reported over r0 and r1 (your call, 2026-12-02).
 - STATUS 56 called the Qwen test 12 (row 54) "still the main result", while row 54 says it was dropped. Row 56 now says
   the Haiku version is the result.
 - STATUS 57 (GPU pause) did not mention the HippoRAG Haiku jobs you released on 2026-11-30. Now it does.
