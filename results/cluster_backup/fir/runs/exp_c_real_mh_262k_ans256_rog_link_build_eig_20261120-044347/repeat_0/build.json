@@ -1,0 +1,28 @@
+{
+  "memory_build_time_s": 6263.4836757183075,
+  "n_chunks": 537,
+  "graph": {
+    "entities": 33767,
+    "facts": 37358,
+    "supersedes_edges": 5706,
+    "current_facts": 31652
+  },
+  "writer": {
+    "ops": {
+      "ADD": 11652,
+      "SUPERSEDE": 5706,
+      "MERGE": 258,
+      "IGNORE": 245
+    },
+    "rejected": {},
+    "parse_failures": 2,
+    "writer_llm_calls": 1611,
+    "linking": {
+      "calls": 537,
+      "new": 8409,
+      "matched_base": 2356,
+      "new_no_reply": 7
+    }
+  },
+  "graph_file": "/home/khaledmk/scratch/sgar/results/runs/exp_c_real_mh_262k_ans256_rog_link_build_eig_20261120-044347/repeat_0/memory/graph.json"
+}

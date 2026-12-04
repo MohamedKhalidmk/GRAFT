@@ -1,0 +1,75 @@
+{
+  "run_name": "sgar_goat_budget50_262k",
+  "method": "sgar",
+  "display": "SGAR (ours)",
+  "family": "Ours (structure-augmented + agentic)",
+  "variant": "gnn_checkpoint=results/checkpoints/gnn_bge_400w, max_facts=50, retrieval=gnn_goat, retrieval_workers=32",
+  "paper_row": null,
+  "llm_mode": "fake",
+  "model": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "length": "262k",
+  "chunk_size": 512,
+  "repeats": 1,
+  "n_questions": {
+    "sh": 100,
+    "mh": 100
+  },
+  "unanswered": 0,
+  "accuracy": {
+    "sh": {
+      "mean": 0.0,
+      "std": 0.0,
+      "per_repeat": [
+        0.0
+      ]
+    },
+    "mh": {
+      "mean": 0.0,
+      "std": 0.0,
+      "per_repeat": [
+        0.0
+      ]
+    }
+  },
+  "answer_in_retrieved": {
+    "sh": 0.98,
+    "mh": 0.57
+  },
+  "tokens_per_question": 1398.53,
+  "llm_calls_per_question": 1,
+  "memory_build_time_s": 15.425105094909668,
+  "build_tokens": 2100496,
+  "query_time_s": 0.42463078260421755,
+  "max_tokens_stops": 0,
+  "api_cost_usd": {
+    "build": 0.6094211999999999,
+    "query": 0.028130600000000002,
+    "total": 0.6375517999999999
+  },
+  "build_info": {
+    "input_tokens": 1102067,
+    "output_tokens": 998429,
+    "cost_usd": 0.6094211999999999,
+    "llm_calls": 1065,
+    "memory_build_time_s": 15.425105094909668,
+    "n_chunks": 537,
+    "graph": {
+      "entities": 10821,
+      "facts": 18326,
+      "supersedes_edges": 7227,
+      "current_facts": 11099
+    },
+    "writer": {
+      "ops": {
+        "ADD": 11099,
+        "SUPERSEDE": 7227,
+        "MERGE": 1
+      },
+      "rejected": {},
+      "parse_failures": 0,
+      "writer_llm_calls": 1065
+    },
+    "graph_file": "/home/khaledmk/scratch/sgar/results/runs/sgar_goat_budget50_262k_20261030-080535/repeat_0/memory/graph.json"
+  }
+}

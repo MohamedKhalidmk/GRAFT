@@ -1,0 +1,13 @@
+{
+  "source": "synthetic",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "in_dim": 399,
+  "hidden": 64,
+  "max_nodes": 1600,
+  "epochs": 30,
+  "lr": 0.001,
+  "seed": 0,
+  "n_train": 9600,
+  "n_val": 2400,
+  "pos_weight": 50.0
+}

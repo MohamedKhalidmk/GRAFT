@@ -1,0 +1,14 @@
+{
+  "memory_build_time_s": 191.4252803325653,
+  "n_chunks": 537,
+  "graph": {
+    "entities": 348732,
+    "facts": 1230691,
+    "supersedes_edges": 5293,
+    "current_facts": 1225398
+  },
+  "writer": {
+    "reused_graph": "/home/khaledmk/projects/def-sylu/khaledmk/SGAR/results/checkpoints/shared_graphs/real_mh_262k_trexfull_link_start.json"
+  },
+  "graph_file": "/home/khaledmk/projects/def-sylu/khaledmk/SGAR/results/checkpoints/shared_graphs/real_mh_262k_trexfull_link_start.json"
+}

@@ -1,0 +1,21 @@
+{
+  "memory_build_time_s": 7.278945446014404,
+  "n_chunks": 537,
+  "graph": {
+    "entities": 10821,
+    "facts": 18326,
+    "supersedes_edges": 7227,
+    "current_facts": 11099
+  },
+  "writer": {
+    "ops": {
+      "ADD": 11099,
+      "SUPERSEDE": 7227,
+      "MERGE": 1
+    },
+    "rejected": {},
+    "parse_failures": 0,
+    "writer_llm_calls": 1065
+  },
+  "graph_file": "/home/khaledmk/scratch/sgar/results/runs/exp_c_fake_262k_20261113-042407/repeat_0/memory/graph.json"
+}
