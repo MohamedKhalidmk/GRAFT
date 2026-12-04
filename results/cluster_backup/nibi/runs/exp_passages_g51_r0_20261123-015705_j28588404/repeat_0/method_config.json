@@ -1,0 +1,30 @@
+{
+  "writer": "llm",
+  "schema": "fixed",
+  "schema_path": "my_method/schema.yaml",
+  "revisions": true,
+  "retrieval": "ppr_goat_ppr",
+  "gnn_checkpoint": "results/checkpoints/gnn_bge_400w",
+  "max_facts": 50,
+  "max_tokens": 5120,
+  "include_outdated": false,
+  "goat_targets": 3,
+  "goat_topk": 12,
+  "writer_max_tokens": 8192,
+  "trex_guide": "results/checkpoints/trex_guide.json",
+  "guide_linking": true,
+  "guide_planning": true,
+  "retrieval_workers": 8,
+  "shared_graph": "results/checkpoints/shared_graphs/real_mh_262k_empty_start.json",
+  "passages": {
+    "arm": "bm25",
+    "budget_tokens": 4096,
+    "passage_tokens": 256,
+    "summary_facts": 30,
+    "header": "PASSAGES (source text of the knowledge pool, most relevant first):"
+  },
+  "model": "qwen",
+  "answer_max_tokens": 1024,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "work_dir": "/home/khaledmk/scratch/sgar/results/runs/exp_passages_g51_r0_20261123-015705_j28588404/repeat_0/memory"
+}

@@ -1,0 +1,13 @@
+{
+  "retrieve_num": 10,
+  "source": "official",
+  "cap_answer": true,
+  "hipporag_embedding": "nv-embed-v2",
+  "openie_max_workers": 32,
+  "shared_index": "results/checkpoints/shared_graphs/t12h_hipporag_official_haiku_nv",
+  "json_openie": "schema",
+  "model": "claude-haiku-5-5",
+  "answer_max_tokens": 4096,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "work_dir": "/home/khaledmk/scratch/sgar/results/runs/t12h_hippo_r0_20261130-202754_j28913637/repeat_0/memory"
+}

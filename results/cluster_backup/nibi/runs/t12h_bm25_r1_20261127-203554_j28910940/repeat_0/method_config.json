@@ -1,0 +1,7 @@
+{
+  "retrieve_num": 10,
+  "model": "claude-haiku-5-5",
+  "answer_max_tokens": 4096,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "work_dir": "/home/khaledmk/scratch/sgar/results/runs/t12h_bm25_r1_20261127-203554_j28910940/repeat_0/memory"
+}

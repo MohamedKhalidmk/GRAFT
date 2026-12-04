@@ -1,0 +1,52 @@
+{
+  "run_name": "t12h_hippo_r0",
+  "method": "hipporag_official",
+  "display": "HippoRAG 2 (official repo, d5c8329)",
+  "family": "Structure-Augmented RAG Agents",
+  "variant": "cap_answer=True, hipporag_embedding=nv-embed-v2, json_openie=schema, openie_max_workers=32, shared_index=results/checkpoints/shared_graphs/t12h_hipporag_official_haiku_nv",
+  "paper_row": "HippoRAG-v2",
+  "llm_mode": "real",
+  "model": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "length": "262k",
+  "chunk_size": 512,
+  "repeats": 1,
+  "n_questions": {
+    "mh": 100
+  },
+  "unanswered": 0,
+  "accuracy": {
+    "mh": {
+      "mean": 8.0,
+      "std": 0.0,
+      "per_repeat": [
+        8.0
+      ]
+    }
+  },
+  "answer_in_retrieved": null,
+  "tokens_per_question": 10750.47,
+  "llm_calls_per_question": 2,
+  "memory_build_time_s": 968.0126111507416,
+  "build_tokens": 2785360,
+  "query_time_s": 4.939962570667267,
+  "max_tokens_stops": 0,
+  "api_cost_usd": {
+    "build": 0.5631880000000006,
+    "query": 0.12187590000000001,
+    "total": 0.6850639000000006
+  },
+  "build_info": {
+    "input_tokens": 2073730,
+    "output_tokens": 711630,
+    "cost_usd": 0.5631880000000006,
+    "llm_calls": 1074,
+    "memory_build_time_s": 968.0126111507416,
+    "n_chunks": 537,
+    "n_passages": 537,
+    "n_entities": 10837,
+    "n_facts": 18333,
+    "graph_nodes": 11374,
+    "graph_edges": 57613
+  }
+}

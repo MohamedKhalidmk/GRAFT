@@ -1,0 +1,9 @@
+{
+  "memory_build_time_s": 968.0126111507416,
+  "n_chunks": 537,
+  "n_passages": 537,
+  "n_entities": 10837,
+  "n_facts": 18333,
+  "graph_nodes": 11374,
+  "graph_edges": 57613
+}

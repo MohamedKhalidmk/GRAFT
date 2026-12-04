@@ -1,0 +1,59 @@
+{
+  "run_name": "exp_wm_fake_check_c_wm_graph",
+  "method": "graft",
+  "display": "GRAFT (ours)",
+  "family": "Ours (structure-augmented + agentic)",
+  "variant": "gnn_checkpoint=results/checkpoints/gnn_bge_400w, max_facts=50, retrieval=ppr_goat_ppr, retrieval_workers=8, shared_graph=results/checkpoints/shared_graphs/real_mh_262k_empty_start.json, working_memory=graph",
+  "paper_row": null,
+  "llm_mode": "fake",
+  "model": "claude-haiku-5-5",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "length": "262k",
+  "chunk_size": 512,
+  "repeats": 1,
+  "n_questions": {
+    "mh": 5
+  },
+  "unanswered": 0,
+  "accuracy": {
+    "mh": {
+      "mean": 0.0,
+      "std": 0.0,
+      "per_repeat": [
+        0.0
+      ]
+    }
+  },
+  "answer_in_retrieved": {
+    "mh": 0.6
+  },
+  "tokens_per_question": 3492,
+  "llm_calls_per_question": 4,
+  "memory_build_time_s": 2.778069496154785,
+  "build_tokens": 0,
+  "query_time_s": 8.043298053741456,
+  "max_tokens_stops": 0,
+  "api_cost_usd": {
+    "build": 0.0,
+    "query": 0.001756,
+    "total": 0.001756
+  },
+  "build_info": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "llm_calls": 0,
+    "memory_build_time_s": 2.778069496154785,
+    "n_chunks": 537,
+    "graph": {
+      "entities": 10839,
+      "facts": 18088,
+      "supersedes_edges": 5994,
+      "current_facts": 12094
+    },
+    "writer": {
+      "reused_graph": "/local/scratch/khaledmk.28227663.0/SGAR/results/checkpoints/shared_graphs/real_mh_262k_empty_start.json"
+    },
+    "graph_file": "/local/scratch/khaledmk.28227663.0/SGAR/results/checkpoints/shared_graphs/real_mh_262k_empty_start.json"
+  }
+}
